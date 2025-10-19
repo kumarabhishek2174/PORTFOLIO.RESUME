@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Kumar - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 20;
+            padding: 20;
+            background-color: #3b8493;
+            color: #ffffff;
+            line-height: 2.0;
+        }
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #648c80;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 5px rgba(255,255,255,0.1);
+        }
+        .sidebar h1 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .sidebar a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background-color: #333333;
+            color: #ffffff;
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+        .dashboard-section {
+            background-color: #111111;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+        .dashboard-section h2 {
+            color: #ffffff;
+            border-bottom: 2px solid #555555;
+            padding-bottom: 0.5rem;
+        }
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .skill {
+            background-color: #ff0000; /* Red button */
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            margin: 0.5rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 700;
+        }
+        .skill:hover {
+            background-color: #cc0000; /* Darker red on hover */
+        }
+        .skill.blink {
+            animation: blink 0.5s ease-in-out;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .details-page {
+            display: none;
+            background-color: #111111;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+        .details-page h2 {
+            color: #ffffff;
+        }
+        .details-page p {
+            color: #cccccc;
+        }
+        .back-btn {
+            background-color: #333333;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border: 1px solid #555555;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .back-btn:hover {
+            background-color: #555555;
+        }
+        .project {
+            background-color: #222222;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid #333333;
+        }
+        .project h3 {
+            color: #ffffff;
+        }
+        .project a {
+            color: #cccccc;
+            text-decoration: none;
+        }
+        .project a:hover {
+            color: #ffffff;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        input, textarea {
+            background-color: #222222;
+            color: #ffffff;
+            border: 1px solid #555555;
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        input::placeholder, textarea::placeholder {
+            color: #cccccc;
+        }
+        button {
+            background-color: #333333;
+            color: #ffffff;
+            padding: 0.5rem;
+            border: 1px solid #555555;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #555555;
+        }
+        footer {
+            background-color: #111111;
+            color: #cccccc;
+            text-align: center;
+            padding: 1rem;
+            margin-left: 250px;
+            border-top: 1px solid #333333;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            footer {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Dashboard</h1>
+        <a href="#about" class="active">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <div class="main-content">
+        <section id="about" class="dashboard-section">
+            <h2>About Me</h2>
+            <p>Hello! I'm Abhishek Kumar, pursuing BTech in Computer Science and Engineering (CSE) from Quantum University. I'm passionate about web development and data science, with strong skills in frontend technologies like HTML, CSS, JavaScript, and Tailwind CSS. I also know programming languages such as JavaScript, Java, and Python.</p>
+            <p>I hold certifications in Data Analytics and Data Science. Beyond technical skills, I'm very good at communication, leadership (as the founder and vice president of a university club with over 400 students), team management, and time management.</p>
+            <p>Contact: Phone - 9155757485 | Instagram - <a href="https://instagram.com/abhishek_yadav11" target="_blank" style="color: #cccccc;">@abhishek_yadav11</a></p>
+            <img src="#" alt="Abhishek Kumar" style="display: block; margin: 1rem auto; border-radius: 8px; border: 1px solid #333333;">
+             GitHub - <a href="https://github.com/kumarabhishek2174" target="_blank" style="color: #cccccc;">@kumarabhishek2174</a></p>
+            linkedin - <a href="https://www.linkedin.com/in/abhishek-kumar-5bb4b830a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" style="color: #cccccc;">Abhishek Kumar</a></p>
+            
+        </section>
+        <section id="skills" class="dashboard-section">
+            <h2>Skills</h2>
+            <div class="skill-list">
+                <button class="skill" data-skill="html">HTML</button>
+                <button class="skill" data-skill="css">CSS</button>
+                <button class="skill" data-skill="js">JavaScript</button>
+                <button class="skill" data-skill="tailwind">Tailwind CSS</button>
+                <button class="skill" data-skill="java">Java</button>
+                <button class="skill" data-skill="python">Python</button>
+                <button class="skill" data-skill="dataanalytics">Data Analytics</button>
+                <button class="skill" data-skill="datascience">Data Science</button>
+            </div>
+        </section>
+        <!-- Details Pages for Each Skill -->
+        <div id="html-details" class="details-page">
+            <h2>HTML Details</h2>
+            <p>Proficiency: 95% HTML done. I have completed more than 2 projects on HTML, including responsive websites and semantic markup implementations.</p>
+            <button class="back-btn">Back to Dashboard</button>
+        </div>
+        <div id="css-details" class="details-page">
+            <h2>CSS Details</h2>
+            <p>Proficiency: 90% CSS done. I have completed more than 3 projects on CSS, focusing on animations, flexbox layouts, and cross-browser compatibility.</p>
+            <button class="back-btn">Back to Dashboard</button>
+        </div>
+        <div id="js-details" class="details-page">
+            <h2>JavaScript Details</h2>
+            <p>Proficiency: 85% JavaScript done. I have completed more than 4 projects on JavaScript, including interactive web apps and DOM manipulation.</p>
+            <button class="back-btn">Back to Dashboard</button>
+        </div>
+        <div id="tailwind-details" class="details-page">
+            <h2>Tailwind CSS Details</h2>
+            <p>Proficiency: 80% Tailwind CSS done. I have used it in multiple frontend projects for rapid UI development and responsive design.</p>
+            <button class="back-btn">Back to Dashboard</button>
+        </div>
+        <div id="java-details" class="details-page">
+            <h2>Java Details</h2>
+            <p>Proficiency: 75% Java done. I have worked on object-oriented programming projects and backend integrations using Java.</p>
+            <button class="back-btn">Back to Dashboard</button>
+        </div>
+        <div id="python-details" class="details-page">
+            <h2>Python Details</h2>
+            <p>Proficiency: 70% Python done. I have completed more than 2 projects on Python, such as data analysis scripts and automation tools.</p>
+            <button class="back-btn">Back to Dashboard</button>
+        </div>
+        <div id="dataanalytics-details" class="details-page">
+            <h2>Data Analytics Details</h2>
+            <p>Certified in Data Analytics. I have experience in data visualization, statistical analysis, and tools like Excel and Python libraries.</p>
+            <button class="back-btn">Back to Dashboard</button>
+        </div>
+        <div id="datascience-details" class="details-page">
+            <h2>Data Science Details</h2>
+            <p>Certified in Data Science. I have knowledge in machine learning, data preprocessing, and predictive modeling using Python.</p>
+            <button class="back-btn">Back to Dashboard</button>
+        </div>
+        <section id="projects" class="dashboard-section">
+            <h2>Projects</h2>
+            <div class="project">
+                <h3>Clone of Myntra</h3>
+                <p>A web development project cloning the Myntra e-commerce site, built with HTML, CSS, JavaScript, and Tailwind CSS. Features include product listings, search, and responsive design.</p>
+                <a href="#" target="_blank">View Live Demo</a> | <a href="#" target="_blank">GitHub Repo</a>
+            </div>
+            <div class="project">
+                <h3>Ajay Bhai Suit Wala</h3>
+                <p>A real-life e-commerce website for a suit business, developed with frontend technologies and backend integration. Includes user authentication, product catalog, and payment gateway.</p>
+                <a href="#" target="_blank">View Live Demo</a> | <a href="#" target="_blank">GitHub Repo</a>
+            </div>
+        </section>
+        <section id="contact" class="dashboard-section">
+            <h2>Contact Me</h2>
+            <p>Phone: 9155757485 | Instagram: <a href="https://instagram.com/abhishek_yadav11" target="_blank" style="color: #cccccc;">@abhishek_yada11</a></p>
+            <form id="contact-form">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2023 Abhishek Kumar. All rights reserved. <i class="fab fa-github"></i> <i class="fab fa-linkedin "></i> | Phone: 9155757485 | Instagram: @abhishek_yadav11</p>
+    </footer>
+    <script>
+        // Handle skill button clicks
+        const skills = document.querySelectorAll('.skill');
+        const detailsPages = document.querySelectorAll('.details-page');
+        const mainContent = document.querySelector('.main-content');
+        const backBtns = document.querySelectorAll('.back-btn');
+
+        skills.forEach(skill => {
+            skill.addEventListener('click', function() {
+                const skillType = this.getAttribute('data-skill');
+                // Add blink class
+                this.classList.add('blink');
+                setTimeout(() => {
+                    this.classList.remove('blink');
+                    // Hide main content and show details page
+                    mainContent.style.display = 'none';
+                    document.getElementById(skillType + '-details').style.display = 'block';
+                }, 500); // Match blink duration
+            });
+        });
+
+        // Handle back button clicks
+        backBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                detailsPages.forEach(page => page.style.display = 'none');
+                mainContent.style.display = 'block';
+            });
+        });
+
+        // Contact form handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! (This is a demo; in a real site, this would send an email.)');
+        });
+
+        // Sidebar active link toggle
+        const links = document.querySelectorAll('.sidebar a');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
